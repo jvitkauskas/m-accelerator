@@ -14,6 +14,32 @@ The tables below describe experiments and proposals. There is no stable SDK, gen
 
 The call above illustrates the boundary between the two processors. No opcode has been assigned to it.
 
+## Loading a companion program
+
+**Design proposal.** Today developers can load the [passive listener](../examples/README.md#listen-on-a-d01-prototype) into Pico RAM over USB. The wired SRAM experiment transferred data. It did not launch code. The goal is to let users switch apps without connecting the Pico to a computer each time.
+
+A small supervisor would boot from Pico flash, leave the FM-1 in bypass and wait for an explicit request. It would handle discovery, loading and recovery. An enhanced app would ship two executables, one for the FM-1 and one for the RP2350. They could travel together in a single package.
+
+| Memory | Proposed use |
+|---|---|
+| Pico flash | Supervisor and shared drivers. A later version could cache companions by content hash. |
+| On-chip SRAM | Running companion, stacks, time-critical DSP and DMA buffers. The supervisor must report how much space is available. |
+| PSRAM | Large working data such as sample banks, delay lines and framebuffers. |
+
+### Launch and exit
+
+1. The FM-1 app or bootloader queries the supervisor for a compatible version, available memory and services. If the check fails, keep bypass selected and run the local app.
+2. Before handing over the card, decide where the companion will come from. For **SPI upload**, the host must already have the image available independently of the card. For **SD loading**, the host identifies the file and unmounts the card so the Pico can read it after handoff.
+3. Complete the [ownership handoff](../hardware/README.md#ownership-is-a-firmware-responsibility). The supervisor receives the image in chunks or reads it from SD. It checks the target, size, load range, entry point and integrity before starting the companion in SRAM.
+4. On normal exit, stop DMA and audio, close files, release the shared lines and return to bypass. A failed launch after handoff also needs a confirmed release before the FM-1 can use the card again.
+
+### Two execution modes under consideration
+
+- **Managed.** The supervisor stays active and provides a versioned API for transport, audio, storage, display and memory allocation. A synth developer could supply a DSP routine while the supervisor handles the peripherals.
+- **Bare metal.** A trusted companion could take over both cores, DMA and PIO for a custom workload. It would own bus coordination and shutdown too. A reset would restart the supervisor from flash. Resetting mid-write can still corrupt the card.
+
+The package format, resource limits and recovery protocol are open questions. Direct USB loading would remain available for development and recovery.
+
 ## Other useful experiments
 
 | Idea | Work on the FM-1 | Work on the Pico |
@@ -60,6 +86,6 @@ else
     drain outstanding work, release ownership and reinitialize
 ```
 
-A bootloader could probe once or select a companion image in the future. Unknown apps should start with the peripherals restored to the FM-1. A timeout after ownership changes is a different failure from a missing probe reply. Mute audio, stop host clocks and confirm a safe bus state before attempting recovery. Never mount a volume that the other side might still be writing.
+Unknown apps should start with the peripherals restored to the FM-1. A timeout after ownership changes is a different failure from a missing probe reply. Mute audio, stop host clocks and confirm a safe bus state before attempting recovery. Never mount a volume that the other side might still be writing.
 
 Good first contributions include a host-side simulator for the handoff, PSRAM integrity tests, a measured audio clock recovery loop, or a read-only asset protocol with request IDs, bounds, payload checksums and backpressure. Propose the failure behavior alongside the happy path.

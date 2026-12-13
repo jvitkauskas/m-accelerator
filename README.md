@@ -26,6 +26,12 @@ The board plugs between the FM-1's J12 display connector and its LCD. It incorpo
 
 **When the app exits**, both sides must stop transfers, release the shared pins and restore normal peripheral access. Discovery alone never authorizes switching. A reset during a write can corrupt the card.
 
+## One Pico installation, many apps
+
+The proposal is to install a small **supervisor** in Pico flash once. It would play a role similar to m-bootloader on the FM-1. Each FM-1 app could ship its own Pico companion program, which the supervisor would load into SRAM at launch. Switching from a sampler to a synth would replace the running companion without reflashing the Pico.
+
+The loader and app format are still open for design. See [how companion programs could run](docs/apps.md#loading-a-companion-program) for the proposed SPI and SD loading paths, shared services and bare-metal option.
+
 ## Why a Pico Plus 2?
 
 D0.1 uses the non-wireless [Pimoroni Pico Plus 2, PIM724](https://shop.pimoroni.com/products/pimoroni-pico-plus-2) on raised sockets. Its RP2350B, 16 MB flash, 8 MB PSRAM, USB-C and programmable I/O give developers room to experiment without assembling the processor and memory themselves. The module needs separate USB power for enhanced operation.
