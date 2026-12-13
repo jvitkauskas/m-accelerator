@@ -1,0 +1,7 @@
+*.kicad_prl
+*-backups/
+*.lck
+*.bak
+__pycache__/
+.build/
+.DS_Store

@@ -1,0 +1,41 @@
+U8 pad,PIM724,Carrier net,Role,x from left mm,y from top mm
+1,GP0,,No carrier connection,53.0,1.37
+2,GP1,/GPIO1,Host clock,53.0,3.91
+3,GND,GND,Common ground,53.0,6.45
+4,GP2,/GPIO2,S/PDIF return to PC7,53.0,8.99
+5,GP3,/GPIO3,Host MOSI,53.0,11.53
+6,GP4,/GPIO4,"LCD D/C, shared with module Qw/ST SDA",53.0,14.07
+7,GP5,/GPIO5,"LCD CS active low, shared with module Qw/ST SCL",53.0,16.61
+8,GND,GND,Common ground,53.0,19.15
+9,GP6,/GPIO6,LCD clock,53.0,21.69
+10,GP7,/GPIO7,LCD MOSI,53.0,24.23
+11,GP8,/GPIO8,SD MISO,53.0,26.77
+12,GP9,/GPIO9,SD select active high before U7,53.0,29.31
+13,GND,GND,Common ground,53.0,31.85
+14,GP10,/GPIO10,SD clock,53.0,34.39
+15,GP11,/GPIO11,SD MOSI,53.0,36.93
+16,GP12,/GPIO12,Reply to PC8,53.0,39.47
+17,GP13,/GPIO13,Enable U6 via Q1,53.0,42.01
+18,GND,GND,Common ground,53.0,44.55
+19,GP14,/GPIO14,LCD and SD takeover via JP2 and JP3,53.0,47.09
+20,GP15,,No carrier connection,53.0,49.63
+21,GP16,,No carrier connection,70.78,49.63
+22,GP17,,No carrier connection,70.78,47.09
+23,GND,GND,Common ground,70.78,44.55
+24,GP18,,No carrier connection,70.78,42.01
+25,GP19,,No carrier connection,70.78,39.47
+26,GP20,,No carrier connection,70.78,36.93
+27,GP21,,No carrier connection,70.78,34.39
+28,GND,GND,Common ground,70.78,31.85
+29,GP22,,No carrier connection,70.78,29.31
+30,RUN,,No carrier connection,70.78,26.77
+31,GP26,,No carrier connection,70.78,24.23
+32,GP27,,No carrier connection,70.78,21.69
+33,GND,,No carrier connection,70.78,19.15
+34,GP28,,No carrier connection,70.78,16.61
+35,ADC_VREF,,No carrier connection,70.78,14.07
+36,3V3,,No carrier connection,70.78,11.53
+37,3V3_EN,,No carrier connection,70.78,8.99
+38,GND,GND,Common ground,70.78,6.45
+39,VSYS,,No carrier connection,70.78,3.91
+40,VBUS,,No carrier connection,70.78,1.37
