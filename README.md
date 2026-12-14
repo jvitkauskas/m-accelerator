@@ -4,9 +4,9 @@ An experimental coprocessor card for the **M-VAVE FM-1**. The idea is to keep pl
 
 Imagine a sampler that starts a note from a cache, streams the rest from the card and mixes the voices on a Pico. The FM-1 scans the keys and plays the returned stereo signal through its own audio output. A hand-wired Pico 1 has already done this with a working display.
 
-> **D0.1 is an unbuilt, untested development board.** This is an open-case experiment. Stock firmware compatibility through the switches, the physical fit and operation at 12 MHz still need testing. There is no complete accelerator firmware yet.
+> **D0.2 is an unbuilt, untested development board.** This is an open-case experiment. Stock firmware compatibility through the switches, the physical fit and operation at 12 MHz still need testing. There is no complete accelerator firmware yet.
 
-![KiCad render of the bare D0.1 carrier with the two ribbon sockets at top left, microSD at bottom left and module footprint on the right](docs/carrier.png)
+![KiCad render of the bare D0.2 carrier with the two ribbon sockets at top left, microSD at bottom left and module footprint on the right](docs/carrier.png)
 
 | Start here | What you can do |
 |---|---|
@@ -15,6 +15,10 @@ Imagine a sampler that starts a note from a cache, streams the rest from the car
 | [Board design](hardware/README.md) | Trace J12 through the switches, check the pin map and open the KiCad 9 project. |
 | [Make a prototype](fab/README.md) | Get matching Gerbers, drills, BOM, placement data and a printable fit check. |
 | [Test a board](docs/bring-up.md) | Check bypass first and report results other builders can reproduce. |
+
+## Optional microphone
+
+D0.2 adds a [six-pin I²S microphone header and channel selector](hardware/README.md#optional-i2s-microphone) along the right edge. Leave both empty or wire a 3.3 V breakout later. The carrier is now 80 × 51 mm. Neither assembly option includes a microphone. Recording firmware is still to be written.
 
 ## How it would work
 
@@ -34,13 +38,13 @@ The loader and app format are still open for design. See [how companion programs
 
 ## Why a Pico Plus 2?
 
-D0.1 uses the non-wireless [Pimoroni Pico Plus 2, PIM724](https://shop.pimoroni.com/products/pimoroni-pico-plus-2) on raised sockets. Its RP2350B, 16 MB flash, 8 MB PSRAM, USB-C and programmable I/O give developers room to experiment without assembling the processor and memory themselves. The module needs separate USB power for enhanced operation.
+D0.2 uses the non-wireless [Pimoroni Pico Plus 2, PIM724](https://shop.pimoroni.com/products/pimoroni-pico-plus-2) on raised sockets. Its RP2350B, 16 MB flash, 8 MB PSRAM, USB-C and programmable I/O give developers room to experiment without assembling the processor and memory themselves. The module needs separate USB power for enhanced operation.
 
 The FM-1 talks to the module over a serial link. Apps can ask it to process a block or play a voice. They cannot directly dereference its memory. Keeping large data on the module makes small commands useful.
 
 ## What has actually run?
 
-On a wired **Pico 1 with manually separated buses**, we tested an eight-voice SD sampler, live LCD updates, stereo audio return, a clocked echo effect, optional discovery and a 128 KiB remote SRAM bank. These were separate experiments. The switches and PSRAM on D0.1 have yet to be exercised. [Results and limits](docs/apps.md#what-the-wired-prototype-did)
+On a wired **Pico 1 with manually separated buses**, we tested an eight-voice SD sampler, live LCD updates, stereo audio return, a clocked echo effect, optional discovery and a 128 KiB remote SRAM bank. These were separate experiments. The switches and PSRAM on D0.2 have yet to be exercised. [Results and limits](docs/apps.md#what-the-wired-prototype-did)
 
 ## Join in
 

@@ -19,10 +19,10 @@ U8 pad,PIM724,Carrier net,Role,x from left mm,y from top mm
 18,GND,GND,Common ground,53.0,44.55
 19,GP14,/GPIO14,LCD and SD takeover via JP2 and JP3,53.0,47.09
 20,GP15,,No carrier connection,53.0,49.63
-21,GP16,,No carrier connection,70.78,49.63
-22,GP17,,No carrier connection,70.78,47.09
+21,GP16,/GPIO16,I2S microphone data input,70.78,49.63
+22,GP17,/GPIO17,I2S bit clock output,70.78,47.09
 23,GND,GND,Common ground,70.78,44.55
-24,GP18,,No carrier connection,70.78,42.01
+24,GP18,/GPIO18,I2S word select output,70.78,42.01
 25,GP19,,No carrier connection,70.78,39.47
 26,GP20,,No carrier connection,70.78,36.93
 27,GP21,,No carrier connection,70.78,34.39
@@ -34,7 +34,7 @@ U8 pad,PIM724,Carrier net,Role,x from left mm,y from top mm
 33,GND,,No carrier connection,70.78,19.15
 34,GP28,,No carrier connection,70.78,16.61
 35,ADC_VREF,,No carrier connection,70.78,14.07
-36,3V3,,No carrier connection,70.78,11.53
+36,3V3,PICO_3V3,Pico supply for optional microphone and JP5,70.78,11.53
 37,3V3_EN,,No carrier connection,70.78,8.99
 38,GND,GND,Common ground,70.78,6.45
 39,VSYS,,No carrier connection,70.78,3.91

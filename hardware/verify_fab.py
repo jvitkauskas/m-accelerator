@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Check D0.1 Gerbers, Excellon holes and stencil populations against the KiCad board."""
+"""Check D0.2 Gerbers, Excellon holes and stencil populations against the KiCad board."""
 
 from pathlib import Path
 import csv
@@ -98,7 +98,7 @@ assert full.keys() == local.keys()
 assert {f for f in full if full[f] != local[f]} == {"fm1-pim724-F_Paste.gtp"}
 outline = full["fm1-pim724-Edge_Cuts.gm1"].decode()
 assert set(re.findall(r"X(\d+)Y(\d+)D0[12]", outline)) == {
-    ("0", "0"), ("0", "51000000"), ("75000000", "0"), ("75000000", "51000000"),
+    ("0", "0"), ("0", "51000000"), ("80000000", "0"), ("80000000", "51000000"),
 }
 for kind in holes:
     check_holes(kind, full[f"fm1-pim724-{kind}.drl"].decode())

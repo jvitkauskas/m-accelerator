@@ -16,7 +16,7 @@ The call above illustrates the boundary between the two processors. No opcode ha
 
 ## Loading a companion program
 
-**Design proposal.** Today developers can load the [passive listener](../examples/README.md#listen-on-a-d01-prototype) into Pico RAM over USB. The wired SRAM experiment transferred data. It did not launch code. The goal is to let users switch apps without connecting the Pico to a computer each time.
+**Design proposal.** Today developers can load the [passive listener](../examples/README.md#listen-on-a-d02-prototype) into Pico RAM over USB. The wired SRAM experiment transferred data. It did not launch code. The goal is to let users switch apps without connecting the Pico to a computer each time.
 
 A small supervisor would boot from Pico flash, leave the FM-1 in bypass and wait for an explicit request. It would handle discovery, loading and recovery. An enhanced app would ship two executables, one for the FM-1 and one for the RP2350. They could travel together in a single package.
 
@@ -48,13 +48,14 @@ The package format, resource limits and recovery protocol are open questions. Di
 | Delay or looper | Send blocks of audio and automation | Store the delay line or loop in PSRAM, process blocks and return audio |
 | Large projects | Keep a hot working set and request pages | Cache patterns, undo history or sample chunks behind bounded handles |
 | Display service | Send changed parameters and UI events | Draw dirty rectangles, meters or a waveform while SD reads continue |
+| Microphone sampler | Arm recording, set levels and trigger playback | Capture [J11](../hardware/README.md#optional-i2s-microphone) with PIO and DMA. Buffer audio in PSRAM before writing to SD. |
 | New I/O | Schedule events and choose a service | Use PIO for timed serial protocols on available module pins with suitable external hardware |
 
 For example, 8 MiB could hold about 47.6 seconds of 44.1 kHz, stereo, 16-bit PCM if used entirely for audio. Actual loop capacity will be lower after reserving memory for queues and other services. An extra 16 MB of flash belongs to the Pico and would hold its own code and assets. The FM-1 program image and local RAM limits still apply.
 
 ## What the wired prototype did
 
-The bench used a Pico 1, an FM-1, a separate SD reader and, for display tests, an electrically isolated LCD path. The pin assignments differ from D0.1. These measurements cover individual workloads.
+The bench used a Pico 1, an FM-1, a separate SD reader and, for display tests, an electrically isolated LCD path. The pin assignments differ from D0.2. These measurements cover individual workloads.
 
 | Experiment | Observation | Boundary |
 |---|---|---|

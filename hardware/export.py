@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Regenerate both untested D0.1 manufacturing options from the KiCad board."""
+"""Regenerate both untested D0.2 manufacturing options from the KiCad board."""
 import csv
 from pathlib import Path
 import subprocess
@@ -107,5 +107,5 @@ with tempfile.TemporaryDirectory() as tmp:
 
 subprocess.run([sys.executable, here / "verify_fab.py"], check=True)
 subprocess.run([sys.executable, here / "assembly.py"], check=True)
-cli("render", "--zoom", "1.34", "--width", "1360", "--height", "956",
+cli("render", "--zoom", "1.39", "--width", "1440", "--height", "956",
     "--side", "top", "-o", here.parent / "docs" / "carrier.png")

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// D0.1 passive tap. JP2 and JP3 open. No replies or writes to J12.
+// D0.2 passive tap. JP2 and JP3 open. No replies or writes to J12.
 #include "pico/stdlib.h"
 #include "hardware/pio.h"
 #include "decode.h"

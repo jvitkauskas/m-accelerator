@@ -10,9 +10,9 @@ cd m-accelerator
 
 - [test_app.c](test_app.c) builds an information request and exercises local fallback on silence, a stale ID, a bad CRC or missing capabilities. Change the simulated service mask to see how an app can select its local path.
 - [test_decode.c](test_decode.c) feeds timed pulses to [the decoder](decode.h). It covers all request IDs, timing windows, timer wrap, single-bit corruption and vetoes from other bus traffic.
-- [test_reply.c](test_reply.c) simulates line release, reply grant and interruption using [the wired Pico 1 reply routine](reply.h). The GP5 constant and model byte in that file belong to the old fixture. **Do not connect this responder to D0.1.** GP5 is now LCD select. D0.1 would reply on GP12.
+- [test_reply.c](test_reply.c) simulates line release, reply grant and interruption using [the wired Pico 1 reply routine](reply.h). The GP5 constant and model byte in that file belong to the old fixture. **Do not connect this responder to D0.2.** GP5 is now LCD select. D0.2 would reply on GP12.
 
-## Listen on a D0.1 prototype
+## Listen on a D0.2 prototype
 
 [listener/main.c](listener/main.c) is a new port of the passive detector for the Pimoroni Pico Plus 2. It builds for RAM with Pico SDK 2.2.0. It has not been run on the board. It never grants ownership, drives a J12 line, replies, mounts a card or plays audio.
 
@@ -36,7 +36,7 @@ Afterwards, **one repeated blink** means no recognized packet. **Two** mean at l
 
 ## Wired v1 discovery format
 
-This is a record of what worked on the isolated Pico 1 fixture. No permanent model ID or takeover command exists for D0.1. **Do not start SPI bulk transfers after discovery on the carrier.** The wired fixture physically isolated both peripherals. D0.1 requires a separate handoff.
+This is a record of what worked on the isolated Pico 1 fixture. No permanent model ID or takeover command exists for D0.2. **Do not start SPI bulk transfers after discovery on the carrier.** The wired fixture physically isolated both peripherals. D0.2 requires a separate handoff.
 
 Finish existing transactions. Hold PC7 and PC9 low to deselect the card and avoid clocking the LCD. Hold PC10 low for at least 1 ms. Send a 160 µs high sync on PC10, followed by 64 bits, most significant bit first. Each bit starts with a 40 µs low, then a 40 µs high for zero or an 80 µs high for one. The bench sender holds low for 300 µs after the last bit.
 

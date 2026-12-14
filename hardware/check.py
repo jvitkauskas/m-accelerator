@@ -42,8 +42,34 @@ check("JP1", "CARD_3V3 J12_3V3")
 check("JP2", "L_OWN OWN")
 check("JP3", "S_OWN OWN")
 check("JP4", "TAP_GATE /GPIO13")
+check("J11", "GND PICO_3V3 /GPIO16 /GPIO17 /GPIO18 MIC_SEL")
+check("JP5", "GND MIC_SEL PICO_3V3")
 
-# As drawn in D0.1. Update these together with any approved changes to the board.
+# The two optional headers face opposite ways when viewed from the top.
+for ref, count, y1, step in [("J11", 6, 48.8, -2.54), ("JP5", 3, 22.0, 2.54)]:
+    f = b.FindFootprintByReference(ref)
+    assert f.IsDNP() and len(list(f.Pads())) == count
+    for i in range(count):
+        pad = f.FindPadByNumber(str(i + 1))
+        assert k.ToMM(pad.GetPosition()) == (101.1, round(70 + y1 + step*i, 3))
+        assert pad.GetAttribute() == k.PAD_ATTRIB_PTH and not pad.IsOnLayer(k.F_Paste)
+        assert k.ToMM(pad.GetDrillSize()) == (1, 1)
+        assert (pad.GetShape() == k.PAD_SHAPE_RECT) == (i == 0)
+
+# Keep the module supply separate from both J12_3V3 and CARD_3V3.
+for net, endpoints in {
+    "PICO_3V3": {"U8.36", "J11.2", "JP5.3"},
+    "MIC_SEL": {"JP5.2", "J11.6"},
+    "/GPIO16": {"U8.21", "J11.3"},
+    "/GPIO17": {"U8.22", "J11.4"},
+    "/GPIO18": {"U8.24", "J11.5"},
+}.items():
+    actual = {f"{f.GetReference()}.{p.GetNumber()}" for f in b.GetFootprints()
+              for p in f.Pads() if p.GetNetname() == net}
+    assert actual == endpoints, (net, actual)
+print("Optional I2S header, selector, pin orientation and Pico power net checked.")
+
+# As drawn in D0.2. Update these together with any approved changes to the board.
 resistors = {
     "R11": ("470", "T_SCK /GPIO1"),
     "R12": ("510", "T_CS /GPIO2"),
@@ -95,6 +121,10 @@ expected = {
     16: ("R14", 2, "Reply to PC8"),
     17: ("JP4", 2, "Enable U6 via Q1"),
     19: ("R27", 2, "LCD and SD takeover via JP2 and JP3"),
+    21: ("J11", 3, "I2S microphone data input"),
+    22: ("J11", 4, "I2S bit clock output"),
+    24: ("J11", 5, "I2S word select output"),
+    36: ("J11", 2, "Pico supply for optional microphone and JP5"),
 }
 assert len(labels) == 40
 with io.StringIO() as out:
@@ -108,7 +138,7 @@ with io.StringIO() as out:
         net = p.GetNetname()
         if i in expected:
             ref, pin, desc = expected[i]
-            assert net == "/GPIO" + label[2:]
+            assert net == ("PICO_3V3" if i == 36 else "/GPIO" + label[2:])
             assert b.FindFootprintByReference(ref).FindPadByNumber(str(pin)).GetNetname() == net
         elif i in (3, 8, 13, 18, 23, 28, 38):
             assert net == label == "GND"
@@ -118,5 +148,5 @@ with io.StringIO() as out:
             desc = "No carrier connection"
         w.writerow([i, label, net, desc, x, round(y, 3)])
     assert out.getvalue() == (root / "pins.csv").read_text(), "pins.csv differs from the checked board"
-print("U8 positions, 14 GPIOs, 7 grounds, 19 unused pads and pins.csv checked.")
-print("J5–J10, JP1–JP4, U4–U7 and Q1 pin maps checked.")
+print("U8 positions, 17 GPIOs, Pico supply, 7 grounds, 15 unused pads and pins.csv checked.")
+print("J5–J11, JP1–JP5, U4–U7 and Q1 pin maps checked.")

@@ -1,4 +1,4 @@
-"""Generate the D0.1 component reference and printable fit template."""
+"""Generate the D0.2 component reference and printable fit template."""
 from pathlib import Path
 import pcbnew as k
 from reportlab.pdfgen import canvas
@@ -9,7 +9,7 @@ from reportlab.lib.pagesizes import A4, landscape
 here = Path(__file__).resolve().parent
 b = k.LoadBoard(str(here / "fm1-pim724.kicad_pcb"))
 c = canvas.Canvas(str(here.parent / "fab" / "assembly.pdf"), pagesize=landscape(A4), invariant=1)
-c.setTitle("m-accelerator   /   D0.1   /   Placement and actual-size fit")
+c.setTitle("m-accelerator   /   D0.2   /   Placement and actual-size fit")
 ink, pad, accent, body, red = "#132D41", "#597587", "#046A61", "#E0F4EF", "#BC360B"
 
 
@@ -34,7 +34,7 @@ def draw(ox, oy, m, detail):
     def text(x, y, msg, size=9, col=ink):
         label(ox + x*m, oy + y*m + size*0.12, msg, size, col, True, True)
 
-    rect(ox, oy, 75*m, 51*m, "#F3F7F9", True)
+    rect(ox, oy, 80*m, 51*m, "#F3F7F9", True)
     rect(ox+51.39*m, oy, 21*m, 51*m, body, True)
     for x, y, w, h in [(7.4,0.8,11.2,6.8), (20.55,0.8,9.9,6.8), (7.5,33.8,15,16)]:
         rect(ox+x*m, oy+y*m, w*m, h*m, body, True)
@@ -58,8 +58,15 @@ def draw(ox, oy, m, detail):
     for x,y,t in [(13,3.3,"J6"),(25.5,3.3,"J5"),(15,42,"J7"),(61.89,2.1,"USB-C"),
                   (61.89,22,"U8"),(61.89,26,"PIM724")]:
         text(x, y, t, 11 if detail else 6)
+    for y,t in [(18.75,"JP5 CH"), (32.95,"J11 MIC")]:
+        text(76.3,y,t,8 if detail else 4.2,accent)
     if not detail:
         return
+    for ref, names in [("J11", ("GND","3V3","DAT","BCK","WS","SEL")), ("JP5", ("GND","SEL","3V3"))]:
+        header = b.FindFootprintByReference(ref)
+        for pin, name in enumerate(names, 1):
+            _, y = xy(header.FindPadByNumber(str(pin)).GetPosition())
+            label(ox + 78.1*m, y + 0.9, name, 7.5, ink, True, True)
     for x,y,t in [(13,4.7,"LCD UP"),(25.5,4.7,"J12 DOWN"),(15,44,"HINGED SD"),
                   (61.89,29,"Two raised sockets"),(61.89,46,"SP/CE below"),
                   (56,1.35,"1"),(67.7,1.35,"40")]:
@@ -85,14 +92,14 @@ def draw(ox, oy, m, detail):
         c.restoreState()
 
 
-label(23,13,"m-accelerator   /   D0.1     +     Component side",17,ink,True)
+label(23,13,"m-accelerator   /   D0.2     +     Component side",17,ink,True)
 label(162,12,"Orange marks pad 1 on ICs, Q1, headers and sockets.",10,red,True)
 label(23,20,"Untested prototype. Check pick origins and pin 1 in the assembly preview. J5 and J6 cable line 1 lands on pad 10.",10)
-draw(23,26,3.26,True)
-label(23,201,"J5 may be hand fitted. Install JP1 as a wire link. Start with JP2, JP3 and JP4 open. The next page prints at actual size.",10,accent,True)
+draw(18,26,3.26,True)
+label(23,201,"Fit JP1 as a wire link. Start with JP2 to JP5 open and J11 empty. J11 pin 1 is at the bottom. Page 2 prints at actual size.",10,accent,True)
 c.showPage()
-label(22,21,"m-accelerator   /   D0.1     +     Paper fit check",18,ink,True)
-label(22,30,"A4 landscape. Print at 100% with scaling disabled. Measure the scale bar before cutting along the 75 x 51 mm outline.",10)
+label(22,21,"m-accelerator   /   D0.2     +     Paper fit check",18,ink,True)
+label(22,30,"A4 landscape. Print at 100% with scaling disabled. Measure the scale bar before cutting along the 80 x 51 mm outline.",10)
 draw(30,75,1,False)
 for x,t,y in [(43,"J6 LCD up",60),(55.5,"J5 host down",51),(91.89,"USB-C",60)]:
     label(x,y,t,8,accent,True,True)

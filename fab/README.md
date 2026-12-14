@@ -1,8 +1,8 @@
-# Making a D0.1 prototype
+# Making a D0.2 prototype
 
 **Unbuilt, untested.** These files are for engineering prototypes. The layout has passed KiCad checks, but the assembly has not been approved in a manufacturer's preview or tested in an FM-1. Check component availability, orientation and cable fit before spending money.
 
-The carrier is 75 × 51 mm, two copper layers, 1.6 mm thick with top-side parts. The board sits outside an open case. It has a hinged card socket and no hot-swap support. Print page 2 of the [assembly and fit PDF](assembly.pdf) at 100% on A4 landscape. Measure the 50 mm scale bar before cutting. Page 1 identifies the parts and highlights pad 1.
+The carrier is 80 × 51 mm, two copper layers, 1.6 mm thick with top-side parts. The board sits outside an open case. It has a hinged card socket and no hot-swap support. Print page 2 of the [assembly and fit PDF](assembly.pdf) at 100% on A4 landscape. Measure the 50 mm scale bar before cutting. Page 1 identifies the parts and highlights pad 1.
 
 ## Choose exactly one set
 
@@ -29,6 +29,8 @@ These are excluded from both factory BOMs and CPLs.
 | 3 each | 1×2 headers and removable shunts | 2.54 mm pitch for JP2–JP4. Leave all three shunts off initially. |
 | 1 | 10-way, 0.5 mm pitch, same-side FFC (type A) | FM-1 J12 to J5. A 100 mm cable is a starting point for the open bench. The existing LCD tail goes to J6. |
 | 1 | XUNPU FPC-05F-10PH20, C2856798 | Only if using the hand-fit J5 option |
+| Optional | 1×6 header or short wires for J11 | 2.54 mm pitch. Connect a separate [3.3 V I²S microphone breakout](../hardware/README.md#optional-i2s-microphone) by signal name. |
+| Optional | 1×3 header and one shunt for JP5 | 2.54 mm pitch. Leave open if the breakout selects its own channel. |
 | As needed | Insulated supports, spare microSD, optional 1×5 headers | Support the USB end. Leave J8–J10 bare at first. |
 
 Allow at least 5 mm of space between the PCBs as a prototype target. Check the actual gap under the SP/CE connector near pins 20 and 21. Mark pin 1 on the unkeyed sockets and place USB-C at the top. Check the BOOT and RESET buttons, display latch, SD lid and USB cable access.
